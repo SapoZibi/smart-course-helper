@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智慧网课助手 · 设置</title>
+<link rel="stylesheet" href="ds_options.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>智慧网课助手</h1>
+    <p class="sub"><a href="guide.html" target="_blank">使用说明</a></p>
+  </header>
+
+  <section id="status" class="card">
+    <div class="row"><span class="dot" id="dot"></span><strong id="statusText">读取中…</strong></div>
+    <div id="balanceLine" class="muted"></div>
+  </section>
+
+  <section class="card">
+    <h2>接口</h2>
+    <label>服务商
+      <select id="preset"></select>
+    </label>
+    <label>接口地址
+      <input id="baseUrl" type="text" spellcheck="false" placeholder="https://api.example.com/v1">
+    </label>
+    <label>API Key
+      <div class="inline">
+        <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…">
+        <button type="button" id="eye" class="ghost" title="显示/隐藏">👁</button>
+      </div>
+    </label>
+  </section>
+
+  <section class="card">
+    <h2>模型 <button type="button" id="refreshModels" class="ghost small" title="刷新模型列表">刷新</button></h2>
+    <div id="modelState" class="muted"></div>
+    <label>答题模型
+      <input id="model" type="text" list="modelList" spellcheck="false" placeholder="模型名">
+    </label>
+    <div id="proWarn" class="warn" hidden>⚠ deepseek-v4-pro 不支持图片识别，图片题会改用看图模型。</div>
+    <label>看图模型
+      <input id="visionModel" type="text" list="modelList" spellcheck="false" placeholder="留空 = 同答题模型">
+    </label>
+    <datalist id="modelList"></datalist>
+  </section>
+
+  <section class="card">
+    <h2>联网搜索</h2>
+    <label class="check"><input id="search" type="checkbox"> 启用联网搜索</label>
+    <label>搜索服务地址
+      <div class="inline">
+        <input id="searchUrl" type="text" spellcheck="false" placeholder="https://sear.g18.uk">
+        <button type="button" id="testSearch">测试</button>
+      </div>
+    </label>
+  </section>
+
+  <section class="card">
+    <h2>思考强度</h2>
+    <select id="effort">
+      <option value="none">none（关闭）</option>
+      <option value="minimal">minimal</option>
+      <option value="low">low（默认）</option>
+      <option value="medium">medium</option>
+      <option value="high">high</option>
+      <option value="xhigh">xhigh</option>
+      <option value="max">max</option>
+      <option value="ultra">ultra</option>
+    </select>
+  </section>
+
+  <section class="card">
+    <h2>高级</h2>
+    <div class="grid2">
+      <label>单题超时（秒）<input id="timeoutSec" type="number" min="10" max="180" step="5"></label>
+      <label>最大输出 token<input id="maxTokens" type="number" min="256" max="16384" step="256"></label>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button type="button" id="save" class="primary">保存</button>
+    <button type="button" id="test">测试连接</button>
+    <button type="button" id="trySolve">试答一题</button>
+    <button type="button" id="reset" class="danger">恢复出厂设置</button>
+    <span id="msg" class="msg" role="status"></span>
+  </div>
+
+  <pre id="log" class="log" hidden></pre>
+</main>
+
+<div id="mask" class="mask" hidden>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <h3 id="dlgTitle">恢复出厂设置？</h3>
+    <p>所有设置（包括 API Key）都会被清除，无法撤销。</p>
+    <div class="dlg-actions">
+      <button type="button" id="dlgNo">取消</button>
+      <button type="button" id="dlgYes" class="danger solid">确认恢复</button>
+    </div>
+  </div>
+</div>
+<script src="ds_options.js"></script>
+</body>
+</html>
