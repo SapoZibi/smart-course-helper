@@ -1,0 +1,11 @@
+dist/
+upstream/
+orig/
+build/
+node_modules/
+*.zip
+*.crx
+ds/guide.html
+.env
+ds_config.json
+__pycache__/
